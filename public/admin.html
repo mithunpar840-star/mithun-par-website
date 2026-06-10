@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Mithun Par</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>body { font-family: 'Inter', system-ui, sans-serif; }</style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- Login -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md border border-slate-200">
+      <div class="text-center mb-8">
+        <div class="w-16 h-16 bg-teal-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <h1 class="text-2xl font-bold text-slate-800">Admin Panel</h1>
+        <p class="text-slate-500 text-sm mt-1">Mithun Par — Website Management</p>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Username</label>
+          <input id="loginUser" type="text" value="admin" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-teal-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
+          <input id="loginPass" type="password" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-teal-500 outline-none" />
+        </div>
+        <p id="loginError" class="text-red-500 text-sm hidden"></p>
+        <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-xl transition-colors">Login</button>
+      </form>
+      <p class="text-xs text-slate-400 text-center mt-4">Default: admin / admin123</p>
+      <a href="/" class="block text-center text-teal-600 text-sm mt-4 hover:underline">← Back to Website</a>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="hidden">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div>
+          <h1 class="text-xl font-bold text-slate-800">Admin Dashboard</h1>
+          <p class="text-sm text-slate-500">Mithun Par — X-Ray & Radiology</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/" target="_blank" class="text-sm text-teal-600 hover:underline">View Website</a>
+          <button id="logoutBtn" class="text-sm bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg transition-colors">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 py-6">
+      <!-- Stats -->
+      <div id="statsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6"></div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-2">
+        <button data-tab="appointments" class="tab-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white">Appointments</button>
+        <button data-tab="payments" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-200">Payments</button>
+        <button data-tab="chats" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-200 relative">
+          Live Chat <span id="chatUnreadBadge" class="hidden ml-1 bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full"></span>
+        </button>
+        <button data-tab="settings" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-200">Settings</button>
+      </div>
+
+      <!-- Appointments Tab -->
+      <div id="tab-appointments" class="tab-panel">
+        <div class="bg-white rounded-2xl shadow border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-slate-600">
+                <tr>
+                  <th class="text-left p-4">Name</th>
+                  <th class="text-left p-4">Phone</th>
+                  <th class="text-left p-4">Test</th>
+                  <th class="text-left p-4">Date/Time</th>
+                  <th class="text-left p-4">Status</th>
+                  <th class="text-left p-4">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payments Tab -->
+      <div id="tab-payments" class="tab-panel hidden">
+        <div class="bg-white rounded-2xl shadow border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 text-slate-600">
+                <tr>
+                  <th class="text-left p-4">Method</th>
+                  <th class="text-left p-4">Trx ID</th>
+                  <th class="text-left p-4">Phone</th>
+                  <th class="text-left p-4">Amount</th>
+                  <th class="text-left p-4">Status</th>
+                  <th class="text-left p-4">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chats Tab -->
+      <div id="tab-chats" class="tab-panel hidden">
+        <div class="grid lg:grid-cols-3 gap-4" style="height: 32rem;">
+          <div class="bg-white rounded-2xl shadow border border-slate-200 overflow-y-auto">
+            <div class="p-4 border-b font-semibold text-slate-700">Chat List</div>
+            <div id="chatList"></div>
+          </div>
+          <div class="lg:col-span-2 bg-white rounded-2xl shadow border border-slate-200 flex flex-col">
+            <div id="chatHeader" class="p-4 border-b font-semibold text-slate-700">Select a chat</div>
+            <div id="adminChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+            <div id="adminChatInput" class="p-3 border-t flex gap-2 hidden">
+              <input id="adminMessageInput" type="text" placeholder="Type a reply..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-teal-500" />
+              <button id="adminSendBtn" class="bg-teal-600 hover:bg-teal-700 text-white px-5 rounded-xl font-semibold text-sm">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div id="tab-settings" class="tab-panel hidden">
+        <div class="bg-white rounded-2xl shadow border border-slate-200 p-6 max-w-2xl">
+          <h3 class="font-bold text-lg mb-4">Website Settings</h3>
+          <form id="settingsForm" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="text-sm font-medium">bKash</label><input name="bkash" class="w-full mt-1 px-3 py-2 border rounded-lg text-sm" /></div>
+              <div><label class="text-sm font-medium">Nagad</label><input name="nagad" class="w-full mt-1 px-3 py-2 border rounded-lg text-sm" /></div>
+              <div><label class="text-sm font-medium">ফোন</label><input name="phone" class="w-full mt-1 px-3 py-2 border rounded-lg text-sm" /></div>
+              <div><label class="text-sm font-medium">WhatsApp</label><input name="whatsapp" class="w-full mt-1 px-3 py-2 border rounded-lg text-sm" /></div>
+              <div class="sm:col-span-2"><label class="text-sm font-medium">ইমেইল</label><input name="email" type="email" class="w-full mt-1 px-3 py-2 border rounded-lg text-sm" /></div>
+              <div class="sm:col-span-2"><label class="text-sm font-medium">ঠিকানা</label><input name="address" class="w-full mt-1 px-3 py-2 border rounded-lg text-sm" /></div>
+              <div class="sm:col-span-2"><label class="text-sm font-medium">Facebook</label><input name="facebook" class="w-full mt-1 px-3 py-2 border rounded-lg text-sm" /></div>
+            </div>
+            <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-2.5 rounded-xl">সংরক্ষণ করুন</button>
+          </form>
+          <hr class="my-6" />
+          <h3 class="font-bold text-lg mb-4">পাসওয়ার্ড পরিবর্তন</h3>
+          <form id="passwordForm" class="space-y-4">
+            <input id="currentPassword" type="password" placeholder="বর্তমান পাসওয়ার্ড" class="w-full px-3 py-2 border rounded-lg text-sm" />
+            <input id="newPassword" type="password" placeholder="নতুন পাসওয়ার্ড (৬+ অক্ষর)" class="w-full px-3 py-2 border rounded-lg text-sm" />
+            <button type="submit" class="bg-slate-700 hover:bg-slate-800 text-white font-semibold px-6 py-2.5 rounded-xl">পাসওয়ার্ড বদলান</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    let token = localStorage.getItem('adminToken');
+    let socket = null;
+    let activeChatId = null;
+    let unreadTotal = 0;
+
+    const statusLabels = { pending: 'অপেক্ষমাণ', confirmed: 'নিশ্চিত', cancelled: 'বাতিল', verified: 'যাচাইকৃত' };
+    const statusColors = { pending: 'bg-yellow-100 text-yellow-800', confirmed: 'bg-green-100 text-green-800', cancelled: 'bg-red-100 text-red-800', verified: 'bg-blue-100 text-blue-800' };
+
+    function api(path, opts = {}) {
+      return fetch(path, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...opts.headers },
+      });
+    }
+
+    function showLogin() {
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('dashboard').classList.add('hidden');
+    }
+
+    function showDashboard() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      initSocket();
+      loadDashboard();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('loginError');
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('loginUser').value,
+            password: document.getElementById('loginPass').value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        token = data.token;
+        localStorage.setItem('adminToken', token);
+        showDashboard();
+      } catch (ex) {
+        err.textContent = ex.message || 'লগইন ব্যর্থ';
+        err.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await api('/api/admin/logout', { method: 'POST' }).catch(() => {});
+      localStorage.removeItem('adminToken');
+      token = null;
+      if (socket) socket.disconnect();
+      showLogin();
+    });
+
+    if (token) showDashboard();
+    else showLogin();
+
+    function initSocket() {
+      if (socket) return;
+      socket = io();
+      socket.emit('admin:join', { token });
+      socket.on('new-appointment', () => { loadAppointments(); loadStats(); });
+      socket.on('new-payment', () => { loadPayments(); loadStats(); });
+      socket.on('admin:chats', renderChatList);
+      socket.on('chat:updated', (chat) => {
+        updateChatListItem(chat);
+        if (chat.id !== activeChatId) unreadTotal++;
+        updateUnreadBadge();
+      });
+      socket.on('chat:notification', () => {
+        if (document.getElementById('tab-chats').classList.contains('hidden')) {
+          unreadTotal++;
+          updateUnreadBadge();
+        }
+      });
+      socket.on('chat:message', (msg) => {
+        if (activeChatId) appendAdminMessage(msg);
+      });
+      socket.on('chat:history', ({ sessionId, messages, patientName }) => {
+        activeChatId = sessionId;
+        document.getElementById('chatHeader').textContent = `${patientName} — লাইভ চ্যাট`;
+        document.getElementById('adminChatInput').classList.remove('hidden');
+        const el = document.getElementById('adminChatMessages');
+        el.innerHTML = '';
+        messages.forEach(appendAdminMessage);
+      });
+    }
+
+    function updateUnreadBadge() {
+      const badge = document.getElementById('chatUnreadBadge');
+      if (unreadTotal > 0) {
+        badge.textContent = unreadTotal;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    async function loadDashboard() {
+      await Promise.all([loadStats(), loadAppointments(), loadPayments(), loadChats(), loadSettings()]);
+    }
+
+    async function loadStats() {
+      const res = await api('/api/admin/dashboard');
+      const d = await res.json();
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="bg-white rounded-xl p-4 border shadow-sm"><p class="text-2xl font-bold text-teal-600">${d.totalAppointments}</p><p class="text-sm text-slate-500">মোট অ্যাপয়েন্টমেন্ট</p><p class="text-xs text-yellow-600 mt-1">${d.pendingAppointments} অপেক্ষমাণ</p></div>
+        <div class="bg-white rounded-xl p-4 border shadow-sm"><p class="text-2xl font-bold text-teal-600">${d.totalPayments}</p><p class="text-sm text-slate-500">মোট পেমেন্ট</p><p class="text-xs text-yellow-600 mt-1">${d.pendingPayments} অপেক্ষমাণ</p></div>
+        <div class="bg-white rounded-xl p-4 border shadow-sm"><p class="text-2xl font-bold text-teal-600">${d.totalChats}</p><p class="text-sm text-slate-500">মোট চ্যাট</p></div>
+        <div class="bg-white rounded-xl p-4 border shadow-sm"><p class="text-2xl font-bold text-red-500">${d.unreadChats}</p><p class="text-sm text-slate-500">অপঠিত চ্যাট</p></div>`;
+    }
+
+    async function loadAppointments() {
+      const res = await api('/api/admin/appointments');
+      const items = await res.json();
+      document.getElementById('appointmentsTable').innerHTML = items.length ? items.map(a => `
+        <tr class="border-t hover:bg-slate-50">
+          <td class="p-4 font-medium">${a.patientName}</td>
+          <td class="p-4">${a.phone}</td>
+          <td class="p-4">${a.testType}</td>
+          <td class="p-4">${a.date}<br><span class="text-slate-400">${a.time}</span></td>
+          <td class="p-4"><span class="px-2 py-1 rounded-full text-xs font-medium ${statusColors[a.status]}">${statusLabels[a.status]}</span></td>
+          <td class="p-4 space-x-2">
+            <button onclick="updateAppointment('${a.id}','confirmed')" class="text-green-600 text-xs font-semibold hover:underline">নিশ্চিত</button>
+            <button onclick="updateAppointment('${a.id}','cancelled')" class="text-red-600 text-xs font-semibold hover:underline">বাতিল</button>
+            <button onclick="deleteAppointment('${a.id}')" class="text-slate-400 text-xs hover:underline">মুছুন</button>
+          </td>
+        </tr>`).join('') : '<tr><td colspan="6" class="p-8 text-center text-slate-400">কোনো অ্যাপয়েন্টমেন্ট নেই</td></tr>';
+    }
+
+    async function loadPayments() {
+      const res = await api('/api/admin/payments');
+      const items = await res.json();
+      document.getElementById('paymentsTable').innerHTML = items.length ? items.map(p => `
+        <tr class="border-t hover:bg-slate-50">
+          <td class="p-4 uppercase font-medium">${p.paymentMethod}</td>
+          <td class="p-4 font-mono text-xs">${p.transactionId}</td>
+          <td class="p-4">${p.paymentPhone}</td>
+          <td class="p-4 font-bold">৳${p.amount}</td>
+          <td class="p-4"><span class="px-2 py-1 rounded-full text-xs font-medium ${statusColors[p.status]}">${statusLabels[p.status]}</span></td>
+          <td class="p-4 space-x-2">
+            <button onclick="updatePayment('${p.id}','verified')" class="text-green-600 text-xs font-semibold hover:underline">যাচাই</button>
+            <button onclick="deletePayment('${p.id}')" class="text-slate-400 text-xs hover:underline">মুছুন</button>
+          </td>
+        </tr>`).join('') : '<tr><td colspan="6" class="p-8 text-center text-slate-400">কোনো পেমেন্ট নেই</td></tr>';
+    }
+
+    async function loadChats() {
+      const res = await api('/api/admin/chats');
+      renderChatList(await res.json());
+    }
+
+    function renderChatList(chats) {
+      document.getElementById('chatList').innerHTML = chats.length ? chats.map(c => `
+        <button onclick="openChat('${c.id}','${c.patientName.replace(/'/g,"\\'")}')" class="w-full text-left p-4 border-b hover:bg-teal-50 transition-colors ${activeChatId === c.id ? 'bg-teal-50' : ''}">
+          <div class="flex justify-between items-start">
+            <p class="font-semibold text-sm">${c.patientName}</p>
+            ${c.unreadAdmin > 0 ? `<span class="bg-red-500 text-white text-xs px-1.5 rounded-full">${c.unreadAdmin}</span>` : ''}
+          </div>
+          <p class="text-xs text-slate-400 mt-1 truncate">${c.lastMessage || 'নতুন চ্যাট'}</p>
+          <p class="text-xs text-slate-300">${c.patientPhone || ''}</p>
+        </button>`).join('') : '<p class="p-8 text-center text-slate-400 text-sm">কোনো চ্যাট নেই</p>';
+    }
+
+    function updateChatListItem(chat) {
+      loadChats();
+    }
+
+    async function openChat(id, name) {
+      activeChatId = id;
+      unreadTotal = Math.max(0, unreadTotal - 1);
+      updateUnreadBadge();
+      document.getElementById('chatHeader').textContent = `${name} — লাইভ চ্যাট`;
+      document.getElementById('adminChatInput').classList.remove('hidden');
+      const res = await api(`/api/admin/chats/${id}`);
+      const chat = await res.json();
+      const el = document.getElementById('adminChatMessages');
+      el.innerHTML = '';
+      chat.messages.forEach(appendAdminMessage);
+      socket.emit('admin:read-chat', { chatId: id });
+      loadChats();
+    }
+
+    function appendAdminMessage(msg) {
+      const el = document.getElementById('adminChatMessages');
+      const isAdmin = msg.sender === 'admin';
+      const div = document.createElement('div');
+      div.className = `flex ${isAdmin ? 'justify-end' : 'justify-start'}`;
+      div.innerHTML = `<div class="max-w-[75%] rounded-2xl px-3 py-2 text-sm ${isAdmin ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-800'}"><p>${msg.text}</p><p class="text-[10px] mt-1 opacity-60">${new Date(msg.timestamp).toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'})}</p></div>`;
+      el.appendChild(div);
+      el.scrollTop = el.scrollHeight;
+    }
+
+    document.getElementById('adminSendBtn').addEventListener('click', () => {
+      const text = document.getElementById('adminMessageInput').value.trim();
+      if (!text || !activeChatId) return;
+      socket.emit('admin:message', { chatId: activeChatId, text });
+      document.getElementById('adminMessageInput').value = '';
+    });
+    document.getElementById('adminMessageInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('adminSendBtn').click();
+    });
+
+    async function loadSettings() {
+      const res = await fetch('/api/settings');
+      const s = await res.json();
+      const form = document.getElementById('settingsForm');
+      Object.keys(s).forEach((k) => { if (form[k]) form[k].value = s[k]; });
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      await api('/api/admin/settings', { method: 'PUT', body: JSON.stringify(data) });
+      alert('সেটিংস সংরক্ষিত হয়েছে!');
+    });
+
+    document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await api('/api/admin/change-password', {
+        method: 'POST',
+        body: JSON.stringify({
+          currentPassword: document.getElementById('currentPassword').value,
+          newPassword: document.getElementById('newPassword').value,
+        }),
+      });
+      const data = await res.json();
+      alert(res.ok ? 'পাসওয়ার্ড পরিবর্তন হয়েছে!' : data.error);
+    });
+
+    window.updateAppointment = async (id, status) => {
+      await api(`/api/admin/appointments/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+      loadAppointments(); loadStats();
+    };
+    window.deleteAppointment = async (id) => {
+      if (confirm('মুছে ফেলবেন?')) { await api(`/api/admin/appointments/${id}`, { method: 'DELETE' }); loadAppointments(); loadStats(); }
+    };
+    window.updatePayment = async (id, status) => {
+      await api(`/api/admin/payments/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+      loadPayments(); loadStats();
+    };
+    window.deletePayment = async (id) => {
+      if (confirm('মুছে ফেলবেন?')) { await api(`/api/admin/payments/${id}`, { method: 'DELETE' }); loadPayments(); loadStats(); }
+    };
+    window.openChat = openChat;
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.remove('active', 'bg-teal-600', 'text-white');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('active', 'bg-teal-600', 'text-white');
+        btn.classList.remove('text-slate-600');
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+        if (btn.dataset.tab === 'chats') { unreadTotal = 0; updateUnreadBadge(); }
+      });
+    });
+  </script>
+</body>
+</html>

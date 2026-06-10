@@ -1,0 +1,21 @@
+{
+  "settings": {
+    "bkash": "01721310840",
+    "nagad": "01721310840",
+    "whatsapp": "01721310840",
+    "phone": "01721310840",
+    "email": "mithunroyjack@gmail.com",
+    "address": "বাগমারা, নবাবগঞ্জ, ঢাকা-১৩২০",
+    "facebook": "https://www.facebook.com/share/1ErKCy4R7u/",
+    "heroTitle": "Mithun Par",
+    "heroSubtitle": "এক্স-রে ও রেডিওলজি টেকনোলজিস্ট",
+    "heroDescription": "আমি একজন প্রশিক্ষিত মেডিকেল টেকনোলজিস্ট হিসেবে ডিজিটাল এক্স-রে, ডেন্টাল এক্স-রে ও রেডিওলজি পরীক্ষায় নির্ভুল ও নিরাপদ ডায়াগনস্টিক সেবা প্রদান করি।"
+  },
+  "admin": {
+    "username": "admin",
+    "passwordHash": "$2a$10$PLACEHOLDER"
+  },
+  "appointments": [],
+  "payments": [],
+  "chats": []
+}

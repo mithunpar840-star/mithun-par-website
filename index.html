@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mithun Par — পেশাদার এক্স-রে ও রেডিওলজি টেকনোলজিস্ট। ডিজিটাল এক্স-রে, ডেন্টাল এক্স-রে ও রেডিওলজি সেবা।" />
+  <title>Mithun Par | এক্স-রে ও রেডিওলজি টেকনোলজিস্ট</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            medical: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            navy: '#1e3a5f',
+          },
+          fontFamily: {
+            sans: ['Hind Siliguri', 'Noto Sans Bengali', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            medical: '0 10px 40px -10px rgba(13, 148, 136, 0.25)',
+            card: '0 4px 24px rgba(30, 58, 95, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts — Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    body { font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; }
+    .hero-gradient {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 45%, #e0f2fe 100%);
+    }
+    .section-pattern {
+      background-image: radial-gradient(circle at 1px 1px, rgba(13, 148, 136, 0.06) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .photo-ring {
+      background: linear-gradient(135deg, #14b8a6, #0d9488, #1e3a5f);
+      padding: 4px;
+    }
+    .nav-blur {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25);
+    }
+    #chatPanel.open { animation: chatOpen 0.25s ease-out; }
+    @keyframes chatOpen {
+      from { opacity: 0; transform: scale(0.9) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .chat-msg-patient { background: #f0fdfa; border: 1px solid #99f6e4; }
+    .chat-msg-admin { background: #1e3a5f; color: white; }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+  <!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+  <header class="fixed top-0 left-0 right-0 z-50 nav-blur bg-white/90 border-b border-medical-100 shadow-sm">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="#home" class="flex items-center gap-3 group">
+          <img src="assets/logo.png" alt="ASB — WE CARE BY OUR ACT" class="h-12 w-12 md:h-14 md:w-14 object-contain rounded-full" onerror="this.onerror=null; this.src='assets/logo.svg';" />
+          <div class="hidden sm:block">
+            <p class="text-xs text-medical-600 font-medium tracking-wide">WE CARE BY OUR ACT</p>
+            <p class="text-sm md:text-base font-bold text-navy leading-tight">এক্স-রে ও রেডিওলজি সেন্টার</p>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#home" class="hover:text-medical-600 transition-colors">হোম</a>
+          <a href="#services" class="hover:text-medical-600 transition-colors">সেবাসমূহ</a>
+          <a href="#appointment" class="hover:text-medical-600 transition-colors">অ্যাপয়েন্টমেন্ট</a>
+          <a href="#payment" class="hover:text-medical-600 transition-colors">পেমেন্ট</a>
+        </div>
+
+        <a href="#appointment" class="inline-flex items-center gap-2 bg-medical-600 hover:bg-medical-700 text-white text-sm font-semibold px-4 py-2.5 rounded-full transition-all shadow-medical hover:shadow-lg">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          বুক করুন
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ═══════════════════ HERO SECTION ═══════════════════ -->
+  <section id="home" class="hero-gradient min-h-screen flex items-center pt-20 pb-16 relative overflow-hidden">
+    <!-- Decorative blobs -->
+    <div class="absolute top-20 right-0 w-72 h-72 bg-medical-200/40 rounded-full blur-3xl -z-0"></div>
+    <div class="absolute bottom-10 left-0 w-96 h-96 bg-sky-100/60 rounded-full blur-3xl -z-0"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Text -->
+        <div data-aos="fade-right" data-aos-duration="900">
+          <div class="inline-flex items-center gap-2 bg-medical-100 text-medical-800 text-sm font-medium px-4 py-1.5 rounded-full mb-6 border border-medical-200">
+            <span class="w-2 h-2 bg-medical-500 rounded-full animate-pulse"></span>
+            পেশাদার ডায়াগনস্টিক সেবা
+          </div>
+
+          <div class="flex items-center gap-4 mb-4">
+            <img src="assets/logo.png" alt="ASB লোগো" class="h-16 w-16 sm:h-20 sm:w-20 object-contain flex-shrink-0" onerror="this.onerror=null; this.src='assets/logo.svg';" />
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-tight">
+              Mithun Par
+            </h1>
+          </div>
+
+          <p class="text-xl sm:text-2xl text-medical-700 font-semibold mb-6">
+            এক্স-রে ও রেডিওলজি টেকনোলজিস্ট
+          </p>
+
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+            আমি একজন প্রশিক্ষিত মেডিকেল টেকনোলজিস্ট হিসেবে ডিজিটাল এক্স-রে, ডেন্টাল এক্স-রে ও রেডিওলজি পরীক্ষায় নির্ভুল ও নিরাপদ ডায়াগনস্টিক সেবা প্রদান করি। আধুনিক যন্ত্রপাতি ও আন্তর্জাতিক মানের প্রোটোকল অনুসরণ করে প্রতিটি রোগীর জন্য দ্রুত, নির্ভরযোগ্য ও মানসম্মত রিপোর্ট নিশ্চিত করা আমার অঙ্গীকার।
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <a href="#appointment" class="inline-flex items-center gap-2 bg-medical-600 hover:bg-medical-700 text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-medical hover:shadow-lg hover:-translate-y-0.5">
+              অ্যাপয়েন্টমেন্ট বুক করুন
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#services" class="inline-flex items-center gap-2 bg-white hover:bg-medical-50 text-medical-700 font-semibold px-7 py-3.5 rounded-full border-2 border-medical-200 transition-all hover:border-medical-400">
+              সেবাসমূহ দেখুন
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-medical-100">
+            <div>
+              <p class="text-2xl sm:text-3xl font-bold text-medical-700">১০+</p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">বছরের অভিজ্ঞতা</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-bold text-medical-700">৫০০০+</p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">সন্তুষ্ট রোগী</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-bold text-medical-700">২৪/৭</p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">জরুরি সেবা</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo -->
+        <div class="flex justify-center lg:justify-end" data-aos="fade-left" data-aos-duration="900" data-aos-delay="200">
+          <div class="relative">
+            <div class="absolute -inset-4 bg-medical-200/30 rounded-3xl blur-2xl"></div>
+            <div class="photo-ring rounded-3xl shadow-2xl relative">
+              <div class="bg-white rounded-[1.35rem] overflow-hidden w-72 h-80 sm:w-80 sm:h-96 relative">
+                <img
+                  id="profilePhoto"
+                  src="assets/profile.jpg"
+                  alt="Mithun Par — এক্স-রে ও রেডিওলজি টেকনোলজিস্ট"
+                  class="w-full h-full object-cover object-top"
+                  onerror="this.style.display='none'; document.getElementById('profilePlaceholder').classList.remove('hidden');"
+                />
+                <div id="profilePlaceholder" class="hidden absolute inset-0 bg-gradient-to-br from-medical-50 to-medical-100 flex flex-col items-center justify-center text-center p-6">
+                  <img src="assets/logo.svg" alt="লোগো" class="w-20 h-20 mb-4 object-contain" />
+                  <p class="text-lg font-bold text-navy">Mithun Par</p>
+                  <p class="text-sm text-medical-700 mt-1">এক্স-রে ও রেডিওলজি টেকনোলজিস্ট</p>
+                </div>
+              </div>
+            </div>
+            <!-- Floating badge -->
+            <div class="absolute -bottom-4 -left-4 sm:-left-8 bg-white rounded-2xl shadow-card px-5 py-3 border border-medical-100 flex items-center gap-3" data-aos="zoom-in" data-aos-delay="600">
+              <div class="w-10 h-10 bg-medical-100 rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5 text-medical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500">সার্টিফাইড</p>
+                <p class="text-sm font-bold text-navy">রেডিওলজি টেকনোলজিস্ট</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SERVICES SECTION ═══════════════════ -->
+  <section id="services" class="py-20 md:py-28 section-pattern bg-medical-50/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+        <span class="inline-block text-medical-600 font-semibold text-sm tracking-widest uppercase mb-3">আমাদের বিশেষত্ব</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy mb-4">এক্স-রে ও রেডিওলজি সেবাসমূহ</h2>
+        <p class="text-slate-600 leading-relaxed">
+          শুধুমাত্র এক্স-রে ও রেডিওলজি সংক্রান্ত আধুনিক ডায়াগনস্টিক পরীক্ষা — দ্রুত, নির্ভুল ও সাশ্রয়ী মূল্যে।
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <!-- Service Card 1 -->
+        <div class="group bg-white rounded-2xl p-7 shadow-card hover:shadow-medical border border-slate-100 hover:border-medical-200 transition-all duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="0">
+          <div class="w-14 h-14 bg-medical-100 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-medical-600 transition-colors">
+            <svg class="w-7 h-7 text-medical-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">ডিজিটাল এক্স-রে (DR)</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">চেস্ট, পেট, হাড়-জোড় ও জয়েন্টের উচ্চমানের ডিজিটাল এক্স-রে। কম রেডিয়েশন, দ্রুত রিপোর্ট।</p>
+          <ul class="space-y-1.5 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>চেস্ট এক্স-রে (PA/AP)</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>পেট এক্স-রে</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>হাড় ও জয়েন্ট এক্স-রে</li>
+          </ul>
+        </div>
+
+        <!-- Service Card 2 -->
+        <div class="group bg-white rounded-2xl p-7 shadow-card hover:shadow-medical border border-slate-100 hover:border-medical-200 transition-all duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-14 h-14 bg-medical-100 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-medical-600 transition-colors">
+            <svg class="w-7 h-7 text-medical-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">ডেন্টাল এক্স-রে</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">দাঁত ও মুখহাসের বিশেষায়িত এক্স-রে পরীক্ষা — দন্তচিকিৎসার জন্য প্রয়োজনীয় সকল ইমেজিং।</p>
+          <ul class="space-y-1.5 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>OPG (প্যানোরামিক)</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>সিপালোমেট্রিক এক্স-রে</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>পেরি-অ্যাপিক্যাল (IOPA)</li>
+          </ul>
+        </div>
+
+        <!-- Service Card 3 -->
+        <div class="group bg-white rounded-2xl p-7 shadow-card hover:shadow-medical border border-slate-100 hover:border-medical-200 transition-all duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-14 h-14 bg-medical-100 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-medical-600 transition-colors">
+            <svg class="w-7 h-7 text-medical-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">স্পেশাল এক্স-রে</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">বিশেষায়িত এক্স-রে পরীক্ষা যা সাধারণত রেডিওলজি বিভাগে করা হয়।</p>
+          <ul class="space-y-1.5 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>IVU (ইন্ট্রাভেনাস ইউরোগ্রাম)</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>বেরিয়াম সোয়ালো</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>HSG (হিস্টেরোসালপিংোগ্রাফি)</li>
+          </ul>
+        </div>
+
+        <!-- Service Card 4 -->
+        <div class="group bg-white rounded-2xl p-7 shadow-card hover:shadow-medical border border-slate-100 hover:border-medical-200 transition-all duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="300">
+          <div class="w-14 h-14 bg-medical-100 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-medical-600 transition-colors">
+            <svg class="w-7 h-7 text-medical-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">ম্যামোগ্রাফি</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">স্তন ক্যান্সার স্ক্রিনিং ও নির্ণয়ের জন্য ডিজিটাল ম্যামোগ্রাফি পরীক্ষা।</p>
+          <ul class="space-y-1.5 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>স্ক্রিনিং ম্যামোগ্রাফি</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>ডায়াগনস্টিক ম্যামোগ্রাফি</li>
+          </ul>
+        </div>
+
+        <!-- Service Card 5 -->
+        <div class="group bg-white rounded-2xl p-7 shadow-card hover:shadow-medical border border-slate-100 hover:border-medical-200 transition-all duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="400">
+          <div class="w-14 h-14 bg-medical-100 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-medical-600 transition-colors">
+            <svg class="w-7 h-7 text-medical-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">ফ্লোরোস্কোপি</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">রিয়েল-টাইম এক্স-রে ইমেজিং — গ্যাস্ট্রোইনটেস্টাইনাল ও অন্যান্য গতিশীল অঙ্গের পরীক্ষা।</p>
+          <ul class="space-y-1.5 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>বেরিয়াম মিল</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>বেরিয়াম এনিমা</li>
+          </ul>
+        </div>
+
+        <!-- Service Card 6 -->
+        <div class="group bg-white rounded-2xl p-7 shadow-card hover:shadow-medical border border-slate-100 hover:border-medical-200 transition-all duration-300 hover:-translate-y-1" data-aos="fade-up" data-aos-delay="500">
+          <div class="w-14 h-14 bg-medical-100 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-medical-600 transition-colors">
+            <svg class="w-7 h-7 text-medical-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">রেডিওলজি রিপোর্টিং</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">সকল এক্স-রে ও রেডিওলজি পরীক্ষার দ্রুত, স্পষ্ট ও বিস্তারিত রিপোর্ট প্রদান।</p>
+          <ul class="space-y-1.5 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>ডিজিটাল রিপোর্ট</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>CD/DVD কপি</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-medical-500 rounded-full"></span>অনলাইন রিপোর্ট (অনুরোধে)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ APPOINTMENT SECTION ═══════════════════ -->
+  <section id="appointment" class="py-20 md:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <!-- Info -->
+        <div data-aos="fade-right">
+          <span class="inline-block text-medical-600 font-semibold text-sm tracking-widest uppercase mb-3">অনলাইন বুকিং</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-navy mb-4">অ্যাপয়েন্টমেন্ট বুক করুন</h2>
+          <p class="text-slate-600 leading-relaxed mb-8">
+            নিচের ফর্মটি পূরণ করে আপনার এক্স-রে পরীক্ষার সিরিয়াল বুক করুন। আমরা আপনার নির্বাচিত তারিখ ও সময় অনুযায়ী প্রস্তুত থাকব।
+          </p>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-4 p-4 bg-medical-50 rounded-xl border border-medical-100">
+              <div class="w-10 h-10 bg-medical-600 rounded-full flex items-center justify-center flex-shrink-0">
+                <span class="text-white font-bold text-sm">১</span>
+              </div>
+              <div>
+                <p class="font-semibold text-navy">ফর্ম পূরণ করুন</p>
+                <p class="text-sm text-slate-500">নাম, ফোন, পরীক্ষার ধরন, তারিখ ও সময় দিন</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 p-4 bg-medical-50 rounded-xl border border-medical-100">
+              <div class="w-10 h-10 bg-medical-600 rounded-full flex items-center justify-center flex-shrink-0">
+                <span class="text-white font-bold text-sm">২</span>
+              </div>
+              <div>
+                <p class="font-semibold text-navy">পেমেন্ট করুন</p>
+                <p class="text-sm text-slate-500">bKash বা Nagad-এ টাকা পাঠিয়ে Transaction ID দিন</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 p-4 bg-medical-50 rounded-xl border border-medical-100">
+              <div class="w-10 h-10 bg-medical-600 rounded-full flex items-center justify-center flex-shrink-0">
+                <span class="text-white font-bold text-sm">৩</span>
+              </div>
+              <div>
+                <p class="font-semibold text-navy">নিশ্চিতকরণ</p>
+                <p class="text-sm text-slate-500">আমরা ফোনে আপনার অ্যাপয়েন্টমেন্ট নিশ্চিত করব</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-white rounded-2xl shadow-card border border-slate-100 p-7 md:p-9" data-aos="fade-left">
+          <form id="appointmentForm" class="space-y-5">
+            <div>
+              <label for="patientName" class="block text-sm font-semibold text-navy mb-1.5">রোগীর নাম <span class="text-red-500">*</span></label>
+              <input type="text" id="patientName" name="patientName" required placeholder="আপনার পূর্ণ নাম লিখুন"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-medical-400 transition-colors text-sm" />
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-semibold text-navy mb-1.5">মোবাইল নম্বর <span class="text-red-500">*</span></label>
+              <input type="tel" id="phone" name="phone" required placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-medical-400 transition-colors text-sm" />
+            </div>
+
+            <div>
+              <label for="testType" class="block text-sm font-semibold text-navy mb-1.5">এক্স-রে পরীক্ষার ধরন <span class="text-red-500">*</span></label>
+              <select id="testType" name="testType" required
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-medical-400 transition-colors text-sm">
+                <option value="" disabled selected>পরীক্ষা নির্বাচন করুন</option>
+                <optgroup label="ডিজিটাল এক্স-রে">
+                  <option value="chest-xray">চেস্ট এক্স-রে (PA/AP)</option>
+                  <option value="abdomen-xray">পেট এক্স-রে</option>
+                  <option value="bone-xray">হাড়/জয়েন্ট এক্স-রে</option>
+                </optgroup>
+                <optgroup label="ডেন্টাল এক্স-রে">
+                  <option value="opg">OPG (প্যানোরামিক)</option>
+                  <option value="cephalometric">সিপালোমেট্রিক এক্স-রে</option>
+                  <option value="iopa">পেরি-অ্যাপিক্যাল (IOPA)</option>
+                </optgroup>
+                <optgroup label="স্পেশাল এক্স-রে">
+                  <option value="ivu">IVU (ইন্ট্রাভেনাস ইউরোগ্রাম)</option>
+                  <option value="barium-swallow">বেরিয়াম সোয়ালো</option>
+                  <option value="hsg">HSG (হিস্টেরোসালপিংোগ্রাফি)</option>
+                </optgroup>
+                <optgroup label="অন্যান্য রেডিওলজি">
+                  <option value="mammography">ম্যামোগ্রাফি</option>
+                  <option value="fluoroscopy">ফ্লোরোস্কোপি</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="date" class="block text-sm font-semibold text-navy mb-1.5">তারিখ <span class="text-red-500">*</span></label>
+                <input type="date" id="date" name="date" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-medical-400 transition-colors text-sm" />
+              </div>
+              <div>
+                <label for="time" class="block text-sm font-semibold text-navy mb-1.5">সময় <span class="text-red-500">*</span></label>
+                <select id="time" name="time" required
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-medical-400 transition-colors text-sm">
+                  <option value="" disabled selected>সময় নির্বাচন করুন</option>
+                  <option value="09:00">সকাল ৯:০০</option>
+                  <option value="09:30">সকাল ৯:৩০</option>
+                  <option value="10:00">সকাল ১০:০০</option>
+                  <option value="10:30">সকাল ১০:৩০</option>
+                  <option value="11:00">সকাল ১১:০০</option>
+                  <option value="11:30">সকাল ১১:৩০</option>
+                  <option value="12:00">দুপুর ১২:০০</option>
+                  <option value="14:00">বিকাল ২:০০</option>
+                  <option value="14:30">বিকাল ২:৩০</option>
+                  <option value="15:00">বিকাল ৩:০০</option>
+                  <option value="15:30">বিকাল ৩:৩০</option>
+                  <option value="16:00">বিকাল ৪:০০</option>
+                  <option value="16:30">বিকাল ৪:৩০</option>
+                  <option value="17:00">বিকাল ৫:০০</option>
+                  <option value="17:30">বিকাল ৫:৩০</option>
+                  <option value="18:00">সন্ধ্যা ৬:০০</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="notes" class="block text-sm font-semibold text-navy mb-1.5">অতিরিক্ত নোট (ঐচ্ছিক)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="ডাক্তারের রেফারেল বা বিশেষ নির্দেশনা থাকলে লিখুন"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-medical-400 transition-colors text-sm resize-none"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-medical-600 hover:bg-medical-700 text-white font-bold py-4 rounded-xl transition-all shadow-medical hover:shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              সিরিয়াল বুক করুন
+            </button>
+          </form>
+
+          <!-- Success message -->
+          <div id="bookingSuccess" class="hidden mt-5 p-4 bg-green-50 border border-green-200 rounded-xl text-green-800 text-sm text-center">
+            <p class="font-semibold">অ্যাপয়েন্টমেন্ট সফলভাবে বুক হয়েছে!</p>
+            <p class="mt-1">এখন নিচে পেমেন্ট সেকশনে গিয়ে টাকা পাঠান ও Transaction ID দিন।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ PAYMENT SECTION ═══════════════════ -->
+  <section id="payment" class="py-20 md:py-28 bg-gradient-to-b from-medical-50 to-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
+        <span class="inline-block text-medical-600 font-semibold text-sm tracking-widest uppercase mb-3">নিরাপদ পেমেন্ট</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy mb-4">পেমেন্ট করুন</h2>
+        <p class="text-slate-600 leading-relaxed">
+          bKash বা Nagad-এর মাধ্যমে সহজেই পেমেন্ট করুন। টাকা পাঠানোর পর Transaction ID নিচের ফর্মে দিন।
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 mb-10">
+        <!-- bKash -->
+        <div class="bg-white rounded-2xl shadow-card border border-slate-100 overflow-hidden" data-aos="fade-up" data-aos-delay="0">
+          <div class="bg-[#E2136E] px-6 py-5 flex items-center gap-4">
+            <div class="bg-white rounded-xl p-2 w-14 h-14 flex items-center justify-center">
+              <svg viewBox="0 0 120 40" class="w-full h-auto" fill="#E2136E">
+                <text x="5" y="30" font-family="Arial Black, sans-serif" font-size="28" font-weight="900">bKash</text>
+              </svg>
+            </div>
+            <div class="text-white">
+              <p class="font-bold text-lg">bKash পেমেন্ট</p>
+              <p class="text-pink-100 text-sm">Personal Account</p>
+            </div>
+          </div>
+          <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+              <span class="text-sm text-slate-500">নম্বর</span>
+              <span class="font-bold text-navy text-lg tracking-wide">01721310840</span>
+            </div>
+            <ol class="space-y-3 text-sm text-slate-600">
+              <li class="flex gap-3">
+                <span class="w-6 h-6 bg-[#E2136E] text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">১</span>
+                <span>*247# ডায়াল করে bKash মেনুতে যান অথবা bKash অ্যাপ খুলুন</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="w-6 h-6 bg-[#E2136E] text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">২</span>
+                <span>"Send Money" অপশনে ক্লিক করুন</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="w-6 h-6 bg-[#E2136E] text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">৩</span>
+                <span>উপরের নম্বরে পরীক্ষার ফি পাঠান</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="w-6 h-6 bg-[#E2136E] text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">৪</span>
+                <span>Confirmation SMS-এর Transaction ID কপি করে নিচে দিন</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Nagad -->
+        <div class="bg-white rounded-2xl shadow-card border border-slate-100 overflow-hidden" data-aos="fade-up" data-aos-delay="150">
+          <div class="bg-[#F6921E] px-6 py-5 flex items-center gap-4">
+            <div class="bg-white rounded-xl p-2 w-14 h-14 flex items-center justify-center">
+              <svg viewBox="0 0 120 40" class="w-full h-auto" fill="#F6921E">
+                <text x="5" y="30" font-family="Arial Black, sans-serif" font-size="28" font-weight="900">Nagad</text>
+              </svg>
+            </div>
+            <div class="text-white">
+              <p class="font-bold text-lg">Nagad পেমেন্ট</p>
+              <p class="text-orange-100 text-sm">Personal Account</p>
+            </div>
+          </div>
+          <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+              <span class="text-sm text-slate-500">নম্বর</span>
+              <span class="font-bold text-navy text-lg tracking-wide">01721310840</span>
+            </div>
+            <ol class="space-y-3 text-sm text-slate-600">
+              <li class="flex gap-3">
+                <span class="w-6 h-6 bg-[#F6921E] text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">১</span>
+                <span>*167# ডায়াল করে Nagad মেনুতে যান অথবা Nagad অ্যাপ খুলুন</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="w-6 h-6 bg-[#F6921E] text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">২</span>
+                <span>"Send Money" অপশনে ক্লিক করুন</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="w-6 h-6 bg-[#F6921E] text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">৩</span>
+                <span>উপরের নম্বরে পরীক্ষার ফি পাঠান</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="w-6 h-6 bg-[#F6921E] text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">৪</span>
+                <span>Confirmation SMS-এর Transaction ID কপি করে নিচে দিন</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction ID Form -->
+      <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-card border border-slate-100 p-7 md:p-9" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="text-xl font-bold text-navy mb-2 text-center">Transaction ID জমা দিন</h3>
+        <p class="text-sm text-slate-500 text-center mb-6">পেমেন্ট সম্পন্ন হলে নিচের তথ্য পূরণ করুন</p>
+
+        <form id="paymentForm" class="space-y-5">
+          <div>
+            <label for="paymentMethod" class="block text-sm font-semibold text-navy mb-1.5">পেমেন্ট মাধ্যম <span class="text-red-500">*</span></label>
+            <select id="paymentMethod" name="paymentMethod" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-medical-400 transition-colors text-sm">
+              <option value="" disabled selected>মাধ্যম নির্বাচন করুন</option>
+              <option value="bkash">bKash</option>
+              <option value="nagad">Nagad</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="transactionId" class="block text-sm font-semibold text-navy mb-1.5">Transaction ID <span class="text-red-500">*</span></label>
+            <input type="text" id="transactionId" name="transactionId" required placeholder="উদাহরণ: ABC123XYZ456"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-medical-400 transition-colors text-sm font-mono tracking-wider" />
+          </div>
+
+          <div>
+            <label for="paymentPhone" class="block text-sm font-semibold text-navy mb-1.5">যে নম্বর থেকে পাঠিয়েছেন <span class="text-red-500">*</span></label>
+            <input type="tel" id="paymentPhone" name="paymentPhone" required placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-medical-400 transition-colors text-sm" />
+          </div>
+
+          <div>
+            <label for="amount" class="block text-sm font-semibold text-navy mb-1.5">প্রেরিত টাকার পরিমাণ <span class="text-red-500">*</span></label>
+            <input type="number" id="amount" name="amount" required min="1" placeholder="উদাহরণ: 500"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-medical-400 transition-colors text-sm" />
+          </div>
+
+          <button type="submit"
+            class="w-full bg-navy hover:bg-slate-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            পেমেন্ট নিশ্চিত করুন
+          </button>
+        </form>
+
+        <div id="paymentSuccess" class="hidden mt-5 p-4 bg-green-50 border border-green-200 rounded-xl text-green-800 text-sm text-center">
+          <p class="font-semibold">পেমেন্ট তথ্য সফলভাবে জমা হয়েছে!</p>
+          <p class="mt-1">আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="bg-navy text-white py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img src="assets/logo.png" alt="ASB লোগো" class="h-12 w-12 object-contain bg-white rounded-full p-0.5" onerror="this.onerror=null; this.src='assets/logo.svg';" />
+            <div>
+              <p class="font-bold text-lg">Mithun Par</p>
+              <p class="text-medical-300 text-sm">এক্স-রে ও রেডিওলজি টেকনোলজিস্ট</p>
+            </div>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">আধুনিক প্রযুক্তি ও পেশাদার সেবার মাধ্যমে নির্ভুল ডায়াগনস্টিক পরীক্ষা প্রদান।</p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-medical-300 mb-4">দ্রুত লিংক</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#home" class="hover:text-white transition-colors">হোম</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">সেবাসমূহ</a></li>
+            <li><a href="#appointment" class="hover:text-white transition-colors">অ্যাপয়েন্টমেন্ট</a></li>
+            <li><a href="#payment" class="hover:text-white transition-colors">পেমেন্ট</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-medical-300 mb-4">যোগাযোগ</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-medical-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <a href="tel:+8801721310840" class="hover:text-white transition-colors">01721310840</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-medical-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <a href="https://wa.me/8801721310840" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp: 01721310840</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-medical-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <a href="mailto:mithunroyjack@gmail.com" class="hover:text-white transition-colors">mithunroyjack@gmail.com</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-medical-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              বাগমারা, নবাবগঞ্জ, ঢাকা-১৩২০
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-medical-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              <a href="https://www.facebook.com/share/1ErKCy4R7u/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Facebook পেজ</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-700 pt-6 text-center text-sm text-slate-500">
+        <p>&copy; ২০২৬ Mithun Par — এক্স-রে ও রেডিওলজি টেকনোলজিস্ট। সর্বস্বত্ব সংরক্ষিত।</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Live Chat Widget -->
+  <div id="chatWidget" class="fixed bottom-24 right-4 sm:right-6 z-50">
+    <div id="chatPanel" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-96 bg-white rounded-2xl shadow-2xl border border-medical-100 overflow-hidden flex flex-col" style="height: 28rem;">
+      <div class="bg-medical-600 text-white px-4 py-3 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse"></span>
+          <div>
+            <p class="font-semibold text-sm">লাইভ চ্যাট</p>
+            <p class="text-xs text-medical-100">Mithun Par — অনলাইন সাপোর্ট</p>
+          </div>
+        </div>
+        <button id="chatCloseBtn" type="button" class="p-1 hover:bg-medical-700 rounded-lg transition-colors" aria-label="চ্যাট বন্ধ করুন">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="chatSetup" class="p-4 space-y-3 flex-shrink-0 border-b border-slate-100">
+        <p class="text-xs text-slate-500">চ্যাট শুরু করতে আপনার নাম ও ফোন দিন</p>
+        <input id="chatPatientName" type="text" placeholder="আপনার নাম" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" />
+        <input id="chatPatientPhone" type="tel" placeholder="মোবাইল নম্বর" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" />
+        <button id="chatStartBtn" type="button" class="w-full bg-medical-600 hover:bg-medical-700 text-white text-sm font-semibold py-2.5 rounded-lg transition-colors">চ্যাট শুরু করুন</button>
+      </div>
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 hidden"></div>
+      <div id="chatInputArea" class="p-3 border-t border-slate-100 flex gap-2 flex-shrink-0 hidden">
+        <input id="chatInput" type="text" placeholder="মেসেজ লিখুন..." class="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <button id="chatSendBtn" type="button" class="bg-medical-600 hover:bg-medical-700 text-white px-4 rounded-xl transition-colors flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        </button>
+      </div>
+    </div>
+    <button id="chatToggleBtn" type="button" class="w-14 h-14 bg-medical-600 hover:bg-medical-700 text-white rounded-full shadow-lg hover:shadow-xl flex items-center justify-center transition-all hover:scale-110 relative" aria-label="লাইভ চ্যাট খুলুন">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+    </button>
+  </div>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/8801721310840" target="_blank" rel="noopener noreferrer"
+    class="fixed bottom-6 right-4 sm:right-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full shadow-lg hover:shadow-xl flex items-center justify-center transition-all hover:scale-110"
+    aria-label="WhatsApp-এ মেসেজ করুন">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/chat.js"></script>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 80,
+    });
+
+    // Set minimum date to today
+    const dateInput = document.getElementById('date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    document.getElementById('appointmentForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'বুক হচ্ছে...';
+      try {
+        const res = await fetch('/api/appointments', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            patientName: document.getElementById('patientName').value,
+            phone: document.getElementById('phone').value,
+            testType: document.getElementById('testType').value,
+            date: document.getElementById('date').value,
+            time: document.getElementById('time').value,
+            notes: document.getElementById('notes').value,
+          }),
+        });
+        if (!res.ok) throw new Error();
+        document.getElementById('bookingSuccess').classList.remove('hidden');
+        btn.textContent = 'বুক করা হয়েছে ✓';
+        btn.classList.add('opacity-70', 'cursor-not-allowed');
+        setTimeout(() => document.getElementById('payment').scrollIntoView({ behavior: 'smooth' }), 800);
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'সিরিয়াল বুক করুন';
+        alert('বুকিং ব্যর্থ। সার্ভার চালু আছে কিনা দেখুন (npm start)।');
+      }
+    });
+
+    document.getElementById('paymentForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'জমা হচ্ছে...';
+      try {
+        const res = await fetch('/api/payments', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            paymentMethod: document.getElementById('paymentMethod').value,
+            transactionId: document.getElementById('transactionId').value,
+            paymentPhone: document.getElementById('paymentPhone').value,
+            amount: document.getElementById('amount').value,
+          }),
+        });
+        if (!res.ok) throw new Error();
+        document.getElementById('paymentSuccess').classList.remove('hidden');
+        btn.textContent = 'জমা হয়েছে ✓';
+        btn.classList.add('opacity-70', 'cursor-not-allowed');
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'পেমেন্ট নিশ্চিত করুন';
+        alert('পেমেন্ট জমা ব্যর্থ। সার্ভার চালু আছে কিনা দেখুন (npm start)।');
+      }
+    });
+  </script>
+</body>
+</html>

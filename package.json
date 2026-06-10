@@ -1,0 +1,15 @@
+{
+  "name": "mithun-par-website",
+  "version": "1.0.0",
+  "description": "Mithun Par — X-ray & Radiology website with live chat and admin panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
